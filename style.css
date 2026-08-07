@@ -1,7 +1,12 @@
+html {
+  scroll-behavior: smooth;
+}
+
 :root {
   --primary: #ee8fd9d3;
   --primary2: #ec51cbe7;
   --dark: rgba(14, 11, 11, 0.911);
+  --primary3: #fff8fc;
 
   --light: white;
   --secondary: grey;
@@ -10,6 +15,9 @@
 /* section menu */
 
 header {
+  position: fixed;
+  width: 99%;
+  z-index: 1000;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -75,47 +83,63 @@ header {
   display: flex;
   align-items: center;
   justify-content: space-evenly;
+  height: 120vh;
 }
 
 .section1 h1 {
-  color: var(--primary);
-  font-size: 50px;
+  color: var(--primary2);
+  font-size: clamp(40px, 5vw, 70px);
   font-weight: bold;
+  margin: 0;
+  line-height: 1;
+}
+
+.hero-content {
+  text-align: center;
+}
+
+.section1 .drip {
+  display: block;
+  height: 110px;
+  width: 640px;
+  margin: -10px auto 0;
 }
 .section1 p {
   color: var(--secondary);
-  margin-left: 50px;
-  font-size: 20px;
+  margin-left: 0px;
+  font-size: 25px;
 }
 
-.section1 img {
-  height: 400px;
-  width: auto;
-  margin-top: 30px;
-  border-radius: 10px;
+.section1 .heroimage {
+  height: 450px;
+  width: 100%;
+  max-width: 500px;
+  border-radius: 30px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
   transition: 0.5s;
 }
 
-.section1 img:hover {
+.section1 .heroimage:hover {
   transform: translateY(-15px);
 }
 
 .hero-btn {
+  display: inline-block;
   background-color: var(--primary2);
   color: white;
+  text-decoration: none;
   border: none;
   padding: 15px 35px;
-  font-size: 18px;
+  font-size: 20px;
   font-weight: bold;
   border-radius: 30px;
   cursor: pointer;
   transition: 0.3s ease;
   box-shadow: 0 5px 15px rgba(238, 143, 217, 0.4);
-  margin-left: 150px;
+  margin-left: 3 10px;
   margin-top: 40px;
 }
 
-/* Hover effect */
 .hero-btn:hover {
   background-color: var(--dark);
   transform: translateY(-3px);
@@ -137,7 +161,15 @@ header {
 
   .section1 h1 {
     font-size: 36px;
-    margin-bottom: 15px;
+
+    padding-top: 100px;
+  }
+
+  .section1 .drip {
+    display: block;
+    height: 80px;
+    width: 340px;
+    margin: -6px auto 0;
   }
 
   .section1 p {
@@ -172,7 +204,7 @@ header {
 
 .about {
   padding: 100px 8%;
-  background: var(--light);
+  background: var(--primary3);
   text-align: center;
 }
 
@@ -197,23 +229,6 @@ header {
   border-radius: 20px;
   display: block;
   margin: 40px auto;
-}
-
-.about-btn {
-  display: inline-block;
-  margin-top: 60px;
-  padding: 15px 35px;
-  background: var(--primary2);
-  color: white;
-  text-decoration: none;
-  border-radius: 40px;
-  font-weight: bold;
-  transition: 0.3s;
-}
-
-.about-btn:hover {
-  background: var(--primary);
-  transform: translateY(-3px);
 }
 
 /* section3 featured menu */
@@ -256,6 +271,20 @@ header {
   overflow: hidden;
   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
   transition: 0.3s;
+  position: relative;
+}
+
+.promo-badge {
+  position: absolute;
+  top: 18px;
+  right: 5px;
+  background: var(--light);
+  color: white;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: bold;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
 }
 
 .menu-card:hover {
@@ -595,6 +624,7 @@ header {
   background: var(--dark);
   color: var(--light);
   padding: 70px 8% 20px;
+  border-radius: 20px;
 
   position: relative;
   overflow: hidden;
